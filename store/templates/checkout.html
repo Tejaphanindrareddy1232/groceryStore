@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Checkout</h2>
+
+<h3>Order Summary</h3>
+
+{% for item in items %}
+<p>{{ item.product.name }} - {{ item.quantity }}</p>
+{% endfor %}
+
+<h3>Total Amount: ₹{{ total }}</h3>
+
+<form method="POST">
+{% csrf_token %}
+
+<h3>Delivery Address</h3>
+<textarea name="address" placeholder="Enter your address" required></textarea><br><br>
+
+<h3>Payment Method</h3>
+<label><input type="radio" name="payment" value="UPI" required> UPI / QR</label><br>
+<label><input type="radio" name="payment" value="CARD"> Credit/Debit Card</label><br>
+<label><input type="radio" name="payment" value="COD"> Cash on Delivery</label><br><br>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+{% endblock %}

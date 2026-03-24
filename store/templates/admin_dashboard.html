@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Admin Dashboard 📊</h2>
+
+<p>Total Products: {{ total_products }}</p>
+<p>Total Orders: {{ total_orders }}</p>
+
+<h3>Best Selling Products</h3>
+{% for item in best_selling %}
+<p>{{ item.product__name }} - {{ item.total }}</p>
+{% endfor %}
+
+{% endblock %}

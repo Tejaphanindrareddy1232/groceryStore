@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Search products...">
+    <button>Search</button>
+</form>
+<h2>Available Products</h2>
+
+<div class="product-container">
+{% for p in products %}
+    <div class="card">
+        <img src="{{ p.image.url }}" alt="product"><br>
+        <h3>{{ p.name }}</h3>
+        <p>₹{{ p.price }}</p>
+        <a href="/add-to-cart/{{ p.id }}">
+            <button>Add to Cart</button>
+        </a>
+        
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}
